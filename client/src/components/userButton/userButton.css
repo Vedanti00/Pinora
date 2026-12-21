@@ -40,17 +40,17 @@
 
 .userOption:hover {
   background-color: #f1f1f1;
-  color: grey;
+  color: gray;
 }
 
 .loginLink {
+  font-size: 18px;
   padding: 16px;
   border-radius: 32px;
-  font-size: 18px;
 }
 
 .loginLink:hover {
-  background-color: #f1f1f1;
+  background: #f1f1f1;
 }
 
 @media (max-width: 475px) {

@@ -1,24 +1,23 @@
-.profilePage{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
+.profilePage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
 }
 
-.profileImg{
-    border-radius: 50%;
-    object-fit: cover;
+.profileImg {
+  border-radius: 50%;
+  object-fit: cover;
 }
 
-.profileName{
-    font-size: 36px;
-    font-weight: 500;
+.profileName {
+  font-size: 36px;
+  font-weight: 500;
 }
 
-.profileUsername{
-    font-weight: 300;
-    color: gray;
-
+.profileUsername {
+  font-weight: 300;
+  color: gray;
 }
 
 .followCounts {
@@ -75,6 +74,6 @@
   color: gray;
 }
 
-.active{
+.active {
   border-bottom: 3px solid black;
 }

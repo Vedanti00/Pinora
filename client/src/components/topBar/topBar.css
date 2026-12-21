@@ -1,4 +1,4 @@
-.topBar {
+.topBar{
   margin: 16px 0px;
   display: flex;
   align-items: center;
@@ -6,19 +6,19 @@
 }
 
 .search{
-    flex: 1;
-    background-color: #f1f1f1;
-    align-items: center;
-    border-radius: 16px;
-    padding: 16px;
-    display: flex;
-    gap: 16px;
+  flex:1;
+  background-color: #f1f1f1;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
 .search input{
-    background-color: transparent;
-    flex: 1;
-    border: none;
-    outline: none;
-    font-size: 18px;
+  flex:1;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  font-size: 18px;
 }

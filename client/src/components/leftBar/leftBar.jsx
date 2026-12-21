@@ -1,35 +1,30 @@
-import React from "react";
+import Image from "../image/image";
+import {Link} from "react-router";
 import "./leftBar.css";
-import Images from "../images/Images";
-import { Link } from "react-router";
 
 const LeftBar = () => {
   return (
     <div className="leftBar">
       <div className="menuIcons">
         <Link to="/" className="menuIcon">
-          <Images src="/general/logo.png" alt="logo-icon" />
+          <Image path="/general/logo.png" alt="" className="logo"/>
         </Link>
-
         <Link to="/" className="menuIcon">
-          <Images src="/general/home.svg" alt="home-icon" />
+          <Image path="/general/home.svg" alt="" />
         </Link>
-
         <Link to="/create" className="menuIcon">
-          <Images src="/general/create.svg" alt="create-icon" />
+          <Image path="/general/create.svg" alt="" />
         </Link>
-
         <Link to="/" className="menuIcon">
-          <Images src="/general/updates.svg" alt="updates-icon" />
+          <Image path="/general/updates.svg" alt="" />
         </Link>
-
         <Link to="/" className="menuIcon">
-          <Images src="/general/messages.svg" alt="messages-icon" />
+          <Image path="/general/messages.svg" alt="" />
         </Link>
       </div>
       <Link to="/" className="menuIcon">
-            <Images src="/general/settings.svg" alt="settings-icon" />
-          </Link>
+        <Image path="/general/settings.svg" alt="" />
+      </Link>
     </div>
   );
 };

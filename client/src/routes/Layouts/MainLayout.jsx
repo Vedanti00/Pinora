@@ -1,8 +1,7 @@
-import React from "react";
-import LeftBar from "../../components/leftBar/LeftBar";
-import TopBar from "../../components/topBar/TopBar";
 import { Outlet } from "react-router";
-import './mainlayout.css'
+import LeftBar from "../../components/leftBar/leftBar";
+import TopBar from "../../components/topBar/topBar";
+import "./mainLayout.css";
 
 const MainLayout = () => {
   return (
@@ -10,7 +9,7 @@ const MainLayout = () => {
       <LeftBar />
       <div className="content">
         <TopBar />
-        <Outlet />
+        <Outlet/>
       </div>
     </div>
   );

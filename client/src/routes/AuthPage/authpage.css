@@ -1,9 +1,9 @@
-.authPage {
-  width: 100w;
+.authPage{
+  width: 100vw;
   height: 100vh;
   display: flex;
   align-items: center;
-  justify-self: center;
+  justify-content: center;
 }
 
 .authContainer{

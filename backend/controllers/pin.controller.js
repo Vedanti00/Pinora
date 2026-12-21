@@ -23,10 +23,10 @@ export const getPins = async (req, res) => {
           ],
         }
       : userId
-      ? { user: userId }
-      : boardId
-      ? { board: boardId }
-      : {}
+        ? { user: userId }
+        : boardId
+          ? { board: boardId }
+          : {},
   )
     .limit(LIMIT)
     .skip(pageNumber * LIMIT);
@@ -44,7 +44,7 @@ export const getPin = async (req, res) => {
   const { id } = req.params;
   const pin = await Pin.findById(id).populate(
     "user",
-    "username img displayName"
+    "username img displayName",
   );
 
   console.log(pin);
@@ -103,7 +103,7 @@ export const createPin = async (req, res) => {
 
   const textLeftPosition = Math.round((parsedTextOptions.left * width) / 375);
   const textTopPosition = Math.round(
-    (parsedTextOptions.top * height) / parsedCanvasOptions.height
+    (parsedTextOptions.top * height) / parsedCanvasOptions.height,
   );
 
   // const transformationString = `w-${width},h-${height}${
@@ -136,13 +136,13 @@ export const createPin = async (req, res) => {
   }
 
   const transformationString = `w-${width},h-${height}${croppingStrategy},bg-${parsedCanvasOptions.backgroundColor.substring(
-    1
+    1,
   )}${
     parsedTextOptions.text
       ? `,l-text,i-${parsedTextOptions.text},fs-${
           parsedTextOptions.fontSize * 2.1
         },lx-${textLeftPosition},ly-${textTopPosition},co-${parsedTextOptions.color.substring(
-          1
+          1,
         )},l-end`
       : ""
   }`;

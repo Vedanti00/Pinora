@@ -1,22 +1,21 @@
 .leftBar {
-  justify-content: space-between;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
   width: 72px;
   height: 100vh;
   position: sticky;
   top: 0;
   padding: 16px 0px;
-  border-right: 1px solid grey;
+  border-right: 1px solid #e9e9e9;
 }
 
 .menuIcons {
-  flex-direction: column;
-  gap: 24px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 24px;
 }
 
 .menuIcon {
@@ -31,7 +30,7 @@
   background-color: #f1f1f1;
 }
 
-.logo-icon {
+.logo{
   width: 24px;
   height: 24px;
 }

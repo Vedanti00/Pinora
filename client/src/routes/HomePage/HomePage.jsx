@@ -1,8 +1,10 @@
-import React from "react";
-import "./homepage.css";
-import Gallery from "../../components/gallery/Gallery";
-const HomePage = () => {
-  return <Gallery />;
-};
+import './homepage.css'
+import Gallery from "../../components/gallery/gallery";
 
-export default HomePage;
+const Homepage = () => {
+  return (
+    <Gallery/>
+  )
+}
+
+export default Homepage

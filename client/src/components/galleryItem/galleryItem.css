@@ -14,6 +14,7 @@
 .overlayIcons {
   display: none;
 }
+
 .galleryItem:hover .overlay {
   display: block;
   position: absolute;
@@ -24,9 +25,10 @@
   background-color: rgba(0, 0, 0, 0.3);
   border-radius: 16px;
 }
+
 .galleryItem:hover .saveButton {
   display: block;
-  background-color: red;
+  background-color: #e50829;
   color: white;
   border-radius: 24px;
   padding: 12px 16px;
@@ -44,10 +46,9 @@
   position: absolute;
   bottom: 16px;
   right: 16px;
-  align-items: center;
   display: flex;
+  align-items: center;
   gap: 8px;
-
 }
 
 .overlayIcons button {
@@ -62,7 +63,7 @@
   cursor: pointer;
 }
 
-.overlayIcons button img{
+.overlayIcons button img {
   width: 20px;
   height: 20px;
 }
@@ -70,4 +71,3 @@
 .overlayIcons button:hover {
   background-color: #f1f1f1;
 }
-
