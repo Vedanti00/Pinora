@@ -26,7 +26,10 @@ const pinSchema = new Schema(
     link: {
       type: String,
     },
-    board: { type: Schema.Types.ObjectId, ref: "Board" },
+    board: {
+      type: Schema.Types.ObjectId,
+      ref: "Board",
+    },
     tags: {
       type: [String],
     },
@@ -36,9 +39,7 @@ const pinSchema = new Schema(
       required: true,
     },
   },
-  {
-    timestamps: true,
-  },
+  { timestamps: true }
 );
 
 export default mongoose.model("Pin", pinSchema);

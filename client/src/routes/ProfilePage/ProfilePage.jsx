@@ -1,30 +1,53 @@
-import React from "react";
-import Images from "../../components/images/Images";
-import "./profilepage.css";
-import Gallery from "../../components/gallery/Gallery";
-import Collections from "../../components/collections/Collections";
+import "./profilePage.css";
+import Image from "../../components/image/image";
+import { useState } from "react";
+import Gallery from "../../components/gallery/gallery";
+import { useQuery } from "@tanstack/react-query";
+import { useParams } from "react-router";
+import apiRequest from "../../utils/apiRequest";
+import Boards from "../../components/boards/boards";
+import FollowButton from "./FollowButton";
 
 const ProfilePage = () => {
-  const [type, setType] = React.useState("saved");
+  const [type, setType] = useState("saved");
+
+  const { username } = useParams();
+
+  const { isPending, error, data } = useQuery({
+    queryKey: ["profile", username],
+    queryFn: () => apiRequest.get(`/users/${username}`).then((res) => res.data),
+  });
+
+  if (isPending) return "Loading...";
+
+  if (error) return "An error has occurred: " + error.message;
+
+  if (!data) return "User not found!";
+
   return (
     <div className="profilePage">
-      <Images
+      <Image
         className="profileImg"
         w={100}
         h={100}
-        src="/general/noAvatar.png"
-        alt="User-Avatar"
+        path={data.img || "/general/noAvatar.png"}
+        alt=""
       />
-      <h1 className="profileName">John Doe</h1>
-      <span className="profileUsername">@johndoe</span>
-      <div className="followCounts">10 followers . 5 following</div>
+      <h1 className="profileName">{data.displayName}</h1>
+      <span className="profileUsername">@{data.username}</span>
+      <div className="followCounts">
+        {data.followerCount} followers · {data.followingCount} followings
+      </div>
       <div className="profileInteractions">
-        <Images src="/general/share.svg" alt="Share-Icon" />
+        <Image path="/general/share.svg" alt="" />
         <div className="profileButtons">
           <button>Message</button>
-          <button>Follow</button>
+          <FollowButton
+            isFollowing={data.isFollowing}
+            username={data.username}
+          />
         </div>
-        <Images src="/general/more.svg" alt="More-Icon" />
+        <Image path="/general/more.svg" alt="" />
       </div>
       <div className="profileOptions">
         <span
@@ -40,7 +63,11 @@ const ProfilePage = () => {
           Saved
         </span>
       </div>
-      {type === "created" ? <Gallery /> : <Collections />}
+      {type === "created" ? (
+        <Gallery userId={data._id} />
+      ) : (
+        <Boards userId={data._id} />
+      )}
     </div>
   );
 };

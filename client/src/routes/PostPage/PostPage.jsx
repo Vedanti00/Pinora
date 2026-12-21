@@ -1,11 +1,27 @@
-import React from "react";
-import Images from "../../components/images/Images";
-import PostInteractions from "../../components/postInteractions/PostInteractions";
-import { Link } from "react-router";
-import Comments from "../../components/comments/Comments";
-import "./postpage.css";
+import "./postPage.css";
+import Image from "../../components/image/image";
+import PostInteractions from "../../components/postInteractions/postInteractions";
+import { Link, useParams } from "react-router";
+import Comments from "../../components/comments/comments";
+import { useQuery } from "@tanstack/react-query";
+import apiRequest from "../../utils/apiRequest";
 
 const PostPage = () => {
+  const { id } = useParams();
+
+  const { isPending, error, data } = useQuery({
+    queryKey: ["pin", id],
+    queryFn: () => apiRequest.get(`/pins/${id}`).then((res) => res.data),
+  });
+
+  if (isPending) return "Loading...";
+
+  if (error) return "An error has occurred: " + error.message;
+
+  if (!data) return "Pin not found!";
+
+  console.log(data)
+
   return (
     <div className="postPage">
       <svg
@@ -18,15 +34,15 @@ const PostPage = () => {
       </svg>
       <div className="postContainer">
         <div className="postImg">
-          <Images src="/pins/pin1.jpeg" alt="post-img" w={736} />
+          <Image path={data.media} alt="" w={736} />
         </div>
         <div className="postDetails">
-          <PostInteractions />
-          <Link to="/john" className="postUser">
-            <Images src="/general/noAvatar.png" alt="User-Avatar" />
-            <span>John Doe</span>
+          <PostInteractions postId={id}/>
+          <Link to={`/${data.user.username}`} className="postUser">
+            <Image path={data.user.img || "/general/noAvatar.png"} />
+            <span>{data.user.displayName}</span>
           </Link>
-          <Comments />
+          <Comments id={data._id}/>
         </div>
       </div>
     </div>
