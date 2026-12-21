@@ -28,7 +28,6 @@ const CreatePage = () => {
               id="title"
               placeholder="Add your title"
               name="title"
-              id="title"
             />
           </div>
           <div className="createFormItem">
@@ -39,7 +38,6 @@ const CreatePage = () => {
               id="description"
               placeholder="Add detailed description"
               name="description"
-              id="description"
             />
           </div>
           <div className="createFormItem">
@@ -49,7 +47,6 @@ const CreatePage = () => {
               id="link"
               placeholder="Add your link"
               name="link"
-              id="link"
             />
           </div>
           <div className="createFormItem">
@@ -62,13 +59,7 @@ const CreatePage = () => {
           </div>
           <div className="createFormItem">
             <label htmlFor="tags">Tags Topics</label>
-            <input
-              type="text"
-              id="tags"
-              placeholder="Add tags"
-              name="tags"
-              id="tags"
-            />
+            <input type="text" id="tags" placeholder="Add tags" name="tags" />
             <small>Don't&apos; worry, people want to see your tags</small>
           </div>
         </form>

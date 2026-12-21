@@ -1,6 +1,8 @@
 import React from "react";
 import GalleryItem from "../galleryItem/GalleryItem";
 import "./gallery.css";
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
 
 // TEMPORARY DATA
 const items = [
@@ -168,14 +170,28 @@ const items = [
   },
 ];
 
-function Gallery() {
+const fetchPins = async () => {
+  const res = await axios.get(`${import.meta.env.VITE_API_ENDPOINT}/pins`);
+  return res.data;
+};
+
+const Gallery = () => {
+  // Queries
+  const { isPending, error, data } = useQuery({
+    queryKey: ["pins"],
+    queryFn: fetchPins,
+  });
+
+  if (error) return "An error has occurred: " + error.message;
+  if (isPending) return "Loading...";
+
   return (
     <div className="gallery">
-      {items.map((item) => (
-        <GalleryItem key={item.id} item={item} />
+      {data?.map((item) => (
+        <GalleryItem key={item._id} item={item} />
       ))}
     </div>
   );
-}
+};
 
 export default Gallery;
